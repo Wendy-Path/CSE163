@@ -53,7 +53,7 @@ def line_plot(df: pd.DataFrame) -> None:
     years 2012 to 2024.
     """
     yearly_avg = (
-        df.groupby("Year")[["Reported Emissions (MTCO2e)", "Median AQI"]]
+        df.groupby("Year")[["Selected GHG Emissions (MTCO2e)", "Median AQI"]]
         .mean()
         .reset_index()
     )
@@ -62,7 +62,7 @@ def line_plot(df: pd.DataFrame) -> None:
 
     ax1.plot(
         yearly_avg["Year"],
-        yearly_avg["Reported Emissions (MTCO2e)"],
+        yearly_avg["Selected GHG Emissions (MTCO2e)"],
         color="green"
     )
     ax2.plot(yearly_avg["Year"], yearly_avg["Median AQI"], color="blue")
@@ -104,7 +104,7 @@ def box_plot(df: pd.DataFrame) -> None:
     """
 
     df["Emissions Group"] = pd.qcut(
-        df["Reported Emissions (MTCO2e)"],
+        df["Selected GHG Emissions (MTCO2e)"],
         q=3,
         labels=["Low", "Medium", "High"]
     )
@@ -162,9 +162,9 @@ def main():
     print()
 
     mean, std, min_value, q1, median, q3, max_value = (
-        seven_number_summary(df, "Reported Emissions (MTCO2e)")
+        seven_number_summary(df, "Selected GHG Emissions (MTCO2e)")
     )
-    print(f"Seven-number summary for Reported Emissions (MTCO2e):")
+    print(f"Seven-number summary for Selected GHG Emissions (MTCO2e):")
     print(f"Mean: {mean}")
     print(f"Standard Deviation: {std}")
     print(f"Minimum: {min_value}")

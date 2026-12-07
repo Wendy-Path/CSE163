@@ -73,11 +73,11 @@ def filter_for_same_counties(ghg_file: str,
                     writer.writerow(row)
 
 
-def convert_to_float(value: str) -> float:
+def convert_to_float(value: str|float) -> float:
     """
     Takes in a string and casts it into float before returning it
     """
-    return float(value.replace(",", ""))
+    return float(str(value).replace(",", ""))
 
 
 def ghg_combine_rows_with_same_county(ghg_file: str, output_file: str) -> None:
@@ -87,12 +87,20 @@ def ghg_combine_rows_with_same_county(ghg_file: str, output_file: str) -> None:
     Writes the combined data to a new CSV file.
     """
     ghg_data = pd.read_csv(ghg_file)
-    ghg_data["Reported Emissions (MTCO2e)"] = (
-        ghg_data["Reported Emissions (MTCO2e)"].apply(convert_to_float)
-    )
+
+    pollutant_columns = [
+        "Biogenic Carbon Dioxide (MTCO2e)",
+        "Carbon Dioxide (MTCO2e)",
+        "Methane (MTCO2e)",
+    ]
+
+    for column in pollutant_columns:
+        ghg_data[column] = ghg_data[column].apply(convert_to_float)
+
+    ghg_data["Selected GHG Emissions (MTCO2e)"] = ghg_data[pollutant_columns].sum(axis=1)
 
     ghg_data_grouped = (
-        ghg_data.groupby(["Year", "County"])["Reported Emissions (MTCO2e)"]
+        ghg_data.groupby(["Year", "County"])["Selected GHG Emissions (MTCO2e)"]
         .sum()
         .reset_index()
     )
