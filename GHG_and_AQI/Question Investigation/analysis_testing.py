@@ -12,9 +12,9 @@ def test_finding_percentile_difference(df: pd.DataFrame) -> None:
     """
     df = GHG_plus_AQI_analysis.finding_percentile_difference(df)
 
-    ghg_percentiles = [20, 40, 80, 100, 60, 20, 40, 80, 100, 60]
+    ghg_percentiles = [20, 40, 80, 100, 60, 20, 60, 80, 100, 40]
     aqi_percentiles = [100, 80, 40, 20, 60, 80, 60, 40, 20, 100]
-    percentile_differences = [80, 40, -40, -80, 0, 60, 20, -40, -80, 40]
+    percentile_differences = [80, 40, -40, -80, 0, 60, 0, -40, -80, 60]
 
     assert ghg_percentiles == list(df["Emissions Percentile"])
     assert aqi_percentiles == list(df["AQI Percentile"])
@@ -27,8 +27,8 @@ def test_high_aqi_compared_to_emissions(df: pd.DataFrame) -> None:
     """
     info = GHG_plus_AQI_analysis.high_AQI_compared_to_emissions(df)
     counties, num_times_above_threshold = info
-    assert counties == ["County A"]
-    assert num_times_above_threshold == [2]
+    assert counties == ["County A", "County E"]
+    assert num_times_above_threshold == [2, 1]
 
 
 def main():
