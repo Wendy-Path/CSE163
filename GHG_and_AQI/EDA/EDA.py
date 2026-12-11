@@ -49,7 +49,7 @@ def seven_number_summary(df: pd.DataFrame, column: str) -> None:
 def line_plot(df: pd.DataFrame) -> None:
     """
     Takes in a DataFrame and creates a line plot showing how the average
-    values in columns Reported Emissions and Median AQI change over the
+    values in column Selected GHG Emissions (MTCO2e) and Median AQI change over the
     years 2012 to 2024.
     """
     yearly_avg = (
@@ -76,9 +76,9 @@ def line_plot(df: pd.DataFrame) -> None:
     ax2.set_title("AQI Over Time in Washington State (2012-2024)")
 
     caption = (
-        "Figure 2. Trends in average reported emissions and "
+        "Figure 2. Trends in average GHG emissions and "
         "median Air Quality Index (AQI) from 2012 to 2024 in Washington "
-        "State. While reported emissions generally increased, median AQI "
+        "State. While GHG emissions generally increased, median AQI "
         "decreased."
     )
 
@@ -99,7 +99,7 @@ def line_plot(df: pd.DataFrame) -> None:
 def box_plot(df: pd.DataFrame) -> None:
     """
     Takes in a DataFrame and creates a box plot showing the distribution
-    of Median AQI across different levels of reported emissions
+    of Median AQI across different levels of GHG emissions
     (Low, Medium, High).
     """
 
@@ -117,7 +117,7 @@ def box_plot(df: pd.DataFrame) -> None:
         ax=ax
     )
 
-    ax.set_xlabel("Reported Emissions Level")
+    ax.set_xlabel("GHG Emissions Level")
     ax.set_ylabel("Median AQI")
     fig.suptitle("")
     ax.set_title(
@@ -126,8 +126,8 @@ def box_plot(df: pd.DataFrame) -> None:
 
     caption = (
         "Figure 1. Distribution of median Air Quality Index (AQI) across "
-        "counties grouped by low, medium, and high reported emissions. "
-        "Counties with higher reported emissions generally exhibit higher "
+        "counties grouped by low, medium, and high GHG emissions. "
+        "Counties with higher GHG emissions generally exhibit higher "
         "median AQI values."
     )
 

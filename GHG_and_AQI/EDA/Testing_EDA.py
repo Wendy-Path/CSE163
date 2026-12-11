@@ -31,15 +31,15 @@ def test_seven_number_summary(df: pd.DataFrame):
     Tests seven_number_summary function.
     """
     mean, std, min_value, q1, median, q3, max_value = (
-        EDA.seven_number_summary(df, "Reported Emissions (MTCO2e)")
+        EDA.seven_number_summary(df, "Selected GHG Emissions (MTCO2e)")
     )
-    assert 1551437 == round(mean)
-    assert 2062147 == round(std)
-    assert 13358 == min_value
-    assert 172915 == q1
-    assert 587700 == round(median)
-    assert 2023914 == q3
-    assert 10894290 == max_value
+    assert 1459821 == round(mean)
+    assert 1920678 == round(std)
+    assert 13350 == min_value
+    assert 169987 == q1
+    assert 580704 == round(median)
+    assert 1945531 == q3
+    assert 9234612 == max_value
 
     mean, std, min_value, q1, median, q3, max_value = (
         EDA.seven_number_summary(df, "Median AQI")
