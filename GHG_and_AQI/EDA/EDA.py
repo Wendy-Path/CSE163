@@ -49,8 +49,8 @@ def seven_number_summary(df: pd.DataFrame, column: str) -> None:
 def line_plot(df: pd.DataFrame) -> None:
     """
     Takes in a DataFrame and creates a line plot showing how the average
-    values in column Selected GHG Emissions (MTCO2e) and Median AQI change over the
-    years 2012 to 2024.
+    values in column Selected GHG Emissions (MTCO2e) and Median AQI
+    change over the years 2012 to 2024.
     """
     yearly_avg = (
         df.groupby("Year")[["Selected GHG Emissions (MTCO2e)", "Median AQI"]]
@@ -77,7 +77,7 @@ def line_plot(df: pd.DataFrame) -> None:
 
     caption = (
         "Figure 2. Trends in average GHG emissions and "
-        "median Air Quality Index (AQI) from 2012 to 2024 in Washington "
+        "median AQI from 2012 to 2024 in Washington "
         "State. While GHG emissions generally increased, median AQI "
         "decreased."
     )
@@ -164,7 +164,7 @@ def main():
     mean, std, min_value, q1, median, q3, max_value = (
         seven_number_summary(df, "Selected GHG Emissions (MTCO2e)")
     )
-    print(f"Seven-number summary for Selected GHG Emissions (MTCO2e):")
+    print("Seven-number summary for Selected GHG Emissions (MTCO2e):")
     print(f"Mean: {mean}")
     print(f"Standard Deviation: {std}")
     print(f"Minimum: {min_value}")
@@ -176,7 +176,7 @@ def main():
     mean, std, min_value, q1, median, q3, max_value = (
         seven_number_summary(df, "Median AQI")
     )
-    print(f"Seven-number summary for Median AQI:")
+    print("Seven-number summary for Median AQI:")
     print(f"Mean: {mean}")
     print(f"Standard Deviation: {std}")
     print(f"Minimum: {min_value}")
