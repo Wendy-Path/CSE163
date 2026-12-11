@@ -1,0 +1,11 @@
+﻿County,Year,Selected GHG Emissions (MTCO2e),Median AQI
+County A,2012,100,40
+County B,2012,200,30
+County C,2012,300,20
+County D,2012,400,10
+County E,2012,250,25
+County A,2021,500,90
+County B,2021,600,80
+County C,2021,800,60
+County D,2021,900,50
+County E,2021,700,100
