@@ -67,5 +67,6 @@ Run the files in the order above to recreate the results in our project.
    - filters data to remove rows that do not have data and only keeps data that will be used
 
 ### Reproducing Results
-Similarly, all files are processed. So, you do not need to run the files that do processing
+All files are processed and saved in the folder, so, you do not need to run the files that do processing
+(processing files are used for both tempurature and precipitation so some things are commented to toggle between them)
 Run map_graph.py and map_graph_prec.py to get the animated graphs
