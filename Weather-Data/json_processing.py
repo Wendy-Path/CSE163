@@ -11,6 +11,7 @@ import pandas as pd
 
 json_file = Path(__file__).with_name('gz_2010_us_050_00_5m.json')
 
+
 def json_to_df(path):
     """
     this function converts the json file into a pandas dataframe

@@ -46,10 +46,22 @@
 The processed files used by each python files are stored in the same folder so there is no need to create them.
 Run the files in the order above to recreate the results in our project. 
 
-## Question 2
+## Question 2 and 3
 ### py files:
 1) map_graph.py
-   - please only run this one 
    - produces the animated graph over time for temperature and GHG emmisions from the new_temp.csv
-2) EDA_computation.py
-   - computes
+2) map_graph_prec.py
+   - produces an animated graph for precipitation and GHG emmisions from the new_prec.csv
+3) EDA_computation.py
+   - Does the EDA on the temperature dataset
+4) testing_eda.py
+   - Tests the eda computation  
+5) testing_csv_processing.py
+   - Tests the csv_processing on the temperature dataset
+### py files for processing (dont need to run again pls)
+1) CSV_processing.py
+   - compiles all locations in WA together
+2) json_processing.py
+   - filters geodata for washington counties
+3) filter_rows.py
+   - filters data to remove rows that do not have data and only keeps data that will be used

@@ -10,6 +10,7 @@ import plotly.express as px
 import plotly.graph_objects as go
 import pandas as pd
 
+
 def county_centers(geojson):
     """
     Calculate the center coordinates for each county in the geojson.
@@ -32,6 +33,7 @@ def county_centers(geojson):
             sum(point[1] for point in points) / len(points),
         )
     return centers
+
 
 def main():
     data_dir = Path(__file__).resolve().parent
@@ -56,7 +58,7 @@ def main():
     centers = county_centers(wa_geojson)
     df['longitude'] = df['county'].map(lambda county: centers[county][0])
     df['latitude'] = df['county'].map(lambda county: centers[county][1])
-        
+
     fig2 = px.scatter_geo(
         df,
         lat='latitude',
@@ -67,7 +69,7 @@ def main():
         geojson=wa_geojson,
         featureidkey='properties.NAME',
         )
-    
+
     #fig.update_traces(marker_opacity=0.5, selector=dict(type='choropleth'))
     #fig.update_geos(fitbounds='locations', visible=False)
     fig1.add_traces(fig2.data)
