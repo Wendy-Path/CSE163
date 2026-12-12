@@ -65,3 +65,7 @@ Run the files in the order above to recreate the results in our project.
    - filters geodata for washington counties
 3) filter_rows.py
    - filters data to remove rows that do not have data and only keeps data that will be used
+
+### Reproducing Results
+Similarly, all files are processed. So, you do not need to run the files that do processing
+Run map_graph.py and map_graph_prec.py to get the animated graphs
