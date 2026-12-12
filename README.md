@@ -2,6 +2,11 @@
 ## Installations
 1) Pandas
 2) Seaborn
+3) json
+4) pathlib
+5) plotly.express
+6) plotly.graph_objects
+7) pandas
 ### Instructions
 1) Create an environment called CSE163
 2) Install the libraries above
@@ -41,3 +46,10 @@
 The processed files used by each python files are stored in the same folder so there is no need to create them.
 Run the files in the order above to recreate the results in our project. 
 
+## Question 2
+### py files:
+1) map_graph.py
+   - please only run this one 
+   - produces the animated graph over time for temperature and GHG emmisions from the new_temp.csv
+2) EDA_computation.py
+   - computes

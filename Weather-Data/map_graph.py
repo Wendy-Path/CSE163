@@ -1,5 +1,8 @@
 """
-
+Wendy Barben
+CSE 163
+This program creates an animated map graph of the temperature
+data and GHG data for each county in Washington by year.
 """
 import json
 from pathlib import Path
@@ -8,6 +11,9 @@ import plotly.graph_objects as go
 import pandas as pd
 
 def county_centers(geojson):
+    """
+    Calculate the center coordinates for each county in the geojson.
+    """
     centers = {}
     for feature in geojson['features']:
         geometry = feature['geometry']

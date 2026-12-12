@@ -167,16 +167,27 @@ def main():
     # df.to_csv('all_prec_data_counties.csv')
 
     # Adding GHG data to temperature data
-    df_temp = pd.read_csv('Weather-Data/all_temp_data_counties.csv')
+    # From now on, the code will have commented out either temp or prec data, toggle when needed
+    # more toggles for weather and precipication
+    df_prec = pd.read_csv('Weather-Data/all_prec_data_counties.csv')
+    #df_temp = pd.read_csv('Weather-Data/all_temp_data_counties.csv')
+    
     GHG_df = pd.read_csv(
-        'GHG Data/GHG_Reporting_Program_Publication_processed.csv')
-    new_temp_df = adding_GHG_data(df_temp, GHG_df)
+        'GHG_Data/GHG_Reporting_Program_Publication_processed.csv')
 
-    print(new_temp_df)
+    #new_temp_df = adding_GHG_data(df_temp, GHG_df)
+    new_df = adding_GHG_data(df_prec, GHG_df)
 
-    new_temp_df = pd.read_csv('Weather-Data/combined_temp_GHG.csv')
-    new_temp_df = filtering_GHG_data(new_temp_df)
-    print(new_temp_df)
+    #print(new_temp_df)
+    #print(new_df)
+
+    #new_temp_df = pd.read_csv('Weather-Data/combined_temp_GHG.csv')
+    #new_df = pd.read_csv('Weather-Data/combined_temp_GHG.csv')
+    #new_temp_df = filtering_GHG_data(new_temp_df)
+    new_df = filtering_GHG_data(new_df)
+    #print(new_temp_df)
+    print(new_df)
+    new_df.to_csv('combined_prec_GHG_filtered.csv', index=False)
 
     # This code is temporary information that does not need to be run again
     # unless data changes
